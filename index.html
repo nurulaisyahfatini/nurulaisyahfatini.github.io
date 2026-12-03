@@ -1,44 +1,861 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AisyahFatiniOS — Cozy Baby Blue Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka, Quicksand, Nunito, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* =====================================================================
+           CSS CUSTOM PROPERTIES: DAY (MUTED SOFT BABY BLUE) & NIGHT (DARK BLUE)
+           ===================================================================== */
+        :root {
+            --bg-canvas: #F1F6FA;
+            --bg-canvas-end: #F7FAFC;
+            --grid-line: rgba(189, 206, 224, 0.42);
+            --win-bg: #FBFDFF;
+            --win-sub-bg: #F2F7FB;
+            --win-header: #DAE6F2;
+            --win-border: #8DA5BE;
+            --win-shadow: #CBD9E7;
+            --win-shadow-hover: #B3C6DA;
+            --text-primary: #35485C;
+            --text-secondary: #687D94;
+            --accent-blue: #7EA3C4;
+            --accent-soft: #E8F0F8;
+            --pill-bg: #EDF3F9;
+            --star-opacity: 0;
+        }
+
+        [data-theme="night"] {
+            --bg-canvas: #0B1628;
+            --bg-canvas-end: #0F1E38;
+            --grid-line: rgba(96, 165, 250, 0.14);
+            --win-bg: #10203A;
+            --win-sub-bg: #162B4D;
+            --win-header: #1B3660;
+            --win-border: #60A5FA;
+            --win-shadow: #060D18;
+            --win-shadow-hover: #2563EB;
+            --text-primary: #E2EEFF;
+            --text-secondary: #9BB7DB;
+            --accent-blue: #60A5FA;
+            --accent-soft: #1E3A66;
+            --pill-bg: #193158;
+            --star-opacity: 0.85;
+        }
+
+        /* =====================================================================
+           BASE TYPOGRAPHY & CANVAS BACKGROUND
+           ===================================================================== */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-canvas);
+            background-image: 
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 28px 28px;
+            min-height: 100vh;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .font-fredoka { font-family: 'Fredoka', sans-serif; }
+        .font-quicksand { font-family: 'Quicksand', sans-serif; }
+        .font-nunito { font-family: 'Nunito', sans-serif; }
+
+        /* Twinkling Night Mode Stars Overlay */
+        .night-stars {
+            opacity: var(--star-opacity);
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.3; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        .star-twinkle { animation: twinkleStar 3.2s ease-in-out infinite; }
+        .star-twinkle-delay { animation: twinkleStar 4s ease-in-out 1.4s infinite; }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float { animation: floatGentle 4s ease-in-out infinite; }
+
+        /* =====================================================================
+           COZY OS WINDOW STYLING
+           ===================================================================== */
+        .os-window {
+            background-color: var(--win-bg);
+            border: 2px solid var(--win-border);
+            box-shadow: 5px 5px 0px var(--win-shadow);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .os-window:hover {
+            transform: translateY(-2px);
+            box-shadow: 7px 7px 0px var(--win-shadow-hover);
+        }
+
+        .os-titlebar {
+            background-color: var(--win-header);
+            border-bottom: 2px solid var(--win-border);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .os-subcard {
+            background-color: var(--win-sub-bg);
+            border: 1.5px solid var(--win-border);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .os-btn {
+            background-color: var(--win-bg);
+            border: 2px solid var(--win-border);
+            box-shadow: 3px 3px 0px var(--win-border);
+            color: var(--text-primary);
+            transition: all 0.15s ease;
+        }
+
+        .os-btn:hover {
+            background-color: var(--accent-soft);
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px var(--win-border);
+        }
+
+        .os-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--win-border);
+        }
+
+        .os-btn-primary {
+            background-color: var(--accent-blue);
+            border: 2px solid var(--win-border);
+            box-shadow: 3px 3px 0px var(--win-border);
+            color: #FFFFFF;
+            transition: all 0.15s ease;
+        }
+
+        .os-btn-primary:hover {
+            filter: brightness(1.06);
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px var(--win-border);
+        }
+
+        /* Custom Pastel / Midnight Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--win-header);
+            border-radius: 9999px;
+            border: 2px solid var(--win-border);
+        }
+    </style>
 </head>
-<body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
-  </header>
+<body class="selection:bg-[#D5E3F0] selection:text-[#35485C] pb-24">
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
-    </section>
+    <!-- Decorative Night Mode Twinkling Stars (Visible in Dark Blue Night Mode) -->
+    <div class="night-stars fixed inset-0 z-0 overflow-hidden">
+        <div class="absolute top-16 left-[8%] text-sky-300 text-lg star-twinkle">✦</div>
+        <div class="absolute top-32 right-[12%] text-blue-200 text-xl star-twinkle-delay">✧</div>
+        <div class="absolute top-1/2 left-[5%] text-sky-400 text-sm star-twinkle-delay">✦</div>
+        <div class="absolute bottom-28 right-[9%] text-sky-300 text-lg star-twinkle">✦</div>
+        <div class="absolute top-24 left-[45%] text-blue-300 text-xs star-twinkle">★</div>
+        <div class="absolute bottom-40 left-[18%] text-sky-200 text-base star-twinkle-delay">✧</div>
+    </div>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
-    </section>
+    <!-- Custom Toast Notification Box (Replaces alert()) -->
+    <div id="toast-box" class="fixed bottom-20 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div style="background-color: var(--win-bg); border-color: var(--win-border); box-shadow: 4px 4px 0px var(--win-shadow);" class="border-2 rounded-2xl px-4 py-3 flex items-center gap-3 text-xs sm:text-sm font-fredoka font-medium">
+            <span style="background-color: var(--accent-soft); color: var(--accent-blue);" class="w-8 h-8 rounded-full flex items-center justify-center">
+                <i class="ph-fill ph-sparkle text-base"></i>
+            </span>
+            <span id="toast-msg">Notification</span>
+        </div>
+    </div>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
-    </section>
-  </main>
+    <!-- Project Case Study Preview Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+        <div class="os-window max-w-lg w-full animate-[fadeIn_0.2s_ease]">
+            <div class="os-titlebar px-4 py-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#F4C2C2] border border-[#8DA5BE]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#F7EFC6] border border-[#8DA5BE]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#CBE6D4] border border-[#8DA5BE]"></span>
+                    <span id="modal-filename" class="ml-1.5 font-fredoka font-semibold text-xs sm:text-sm">Project_Details.exe</span>
+                </div>
+                <button onclick="closeProjectModal()" class="px-2 py-0.5 rounded-md bg-[#F4C2C2] text-[#35485C] border border-[#8DA5BE] text-xs font-bold hover:brightness-95">✕</button>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center gap-2 mb-2">
+                    <span id="modal-category" style="background-color: var(--pill-bg);" class="px-3 py-0.5 rounded-full text-xs font-bold border border-current/20">Category</span>
+                    <span id="modal-year" class="text-xs font-semibold opacity-75">2025</span>
+                </div>
+                <h3 id="modal-title" class="text-xl font-fredoka font-semibold mb-2">Project Title</h3>
+                <p id="modal-desc" style="color: var(--text-secondary);" class="text-xs sm:text-sm leading-relaxed mb-4">Project description goes here.</p>
+                
+                <div class="os-subcard rounded-xl p-3.5 mb-5">
+                    <p class="text-xs font-bold mb-1.5">✨ Key Highlights & Tech Stack:</p>
+                    <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+                </div>
 
-  <footer><p>© 2026 Your Name</p></footer>
-</body>
-</html>
+                <div class="flex justify-end gap-2.5">
+                    <button onclick="closeProjectModal()" class="os-btn px-4 py-2 rounded-xl text-xs font-fredoka font-semibold">Close Window</button>
+                    <button onclick="showToast('Opening GitHub Repository 🚀'); closeProjectModal();" class="os-btn-primary px-4 py-2 rounded-xl text-xs font-fredoka font-semibold flex items-center gap-1.5">
+                        <i class="ph-bold ph-github-logo"></i> Source Code
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MAIN DESKTOP CONTAINER (PROTOTYPE 3: COZY OS SCRAPBOOK)
+         ===================================================================== -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-5">
+
+        <!-- TOP OS MENU BAR WITH NIGHT MODE TOGGLE -->
+        <header class="os-window mb-7 sticky top-3 z-40">
+            <div class="os-titlebar px-3.5 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <!-- Left Brand / OS Start -->
+                <div class="flex items-center gap-2.5">
+                    <span style="border-color: var(--win-border); color: var(--accent-blue);" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/90 border shadow-2xs">
+                        <i class="ph-fill ph-cloud text-base"></i>
+                    </span>
+                    <span class="font-fredoka font-bold text-sm sm:text-base tracking-wide">AisyahFatiniOS</span>
+                    <span class="hidden md:inline-block text-xs opacity-75 font-medium">| C:\Users\AisyahFatiniOS\Portfolio</span>
+                </div>
+
+                <!-- Center Quick Jump Links -->
+                <nav class="hidden sm:flex items-center gap-1.5 text-xs font-fredoka font-medium">
+                    <a href="#win-about" class="px-2.5 py-1 rounded-lg hover:bg-white/40 transition">About.exe</a>
+                    <a href="#win-edu" class="px-2.5 py-1 rounded-lg hover:bg-white/40 transition">Education</a>
+                    <a href="#win-projects" class="px-2.5 py-1 rounded-lg hover:bg-white/40 transition">Projects</a>
+                    <a href="#win-contact" class="px-2.5 py-1 rounded-lg hover:bg-white/40 transition">Contact.msg</a>
+                </nav>
+
+                <!-- Right Controls: Dark Blue Night Mode Switch & Live Clock -->
+                <div class="flex items-center gap-2.5">
+                    <button id="theme-toggle-btn" onclick="toggleNightMode()" aria-label="Toggle Day and Night Mode" style="border-color: var(--win-border);" class="px-3 py-1.5 rounded-xl border-2 bg-white/90 text-[#35485C] font-fredoka font-semibold text-xs flex items-center gap-1.5 shadow-2xs hover:scale-105 transition cursor-pointer">
+                        <i id="theme-icon" class="ph-fill ph-moon-stars text-[#6E8299] text-sm"></i>
+                        <span id="theme-label">Night Blue</span>
+                    </button>
+
+                    <div class="hidden xs:flex sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/55 text-[#35485C] text-xs font-fredoka font-semibold">
+                        <i class="ph-bold ph-clock"></i>
+                        <span id="os-clock">09:55 PM</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- =================================================================
+             WINDOW 1: About_Me.exe (Hero + Interactive Folder Tabs)
+             ================================================================= -->
+        <section id="win-about" class="os-window mb-8">
+            <!-- Window Title Bar -->
+            <div class="os-titlebar px-4 py-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#F4C2C2] border border-[#8DA5BE]"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#F7EFC6] border border-[#8DA5BE]"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#CBE6D4] border border-[#8DA5BE]"></span>
+                    <span class="ml-2 font-fredoka font-semibold text-xs sm:text-sm">About_Me.exe — Welcome to my digital space! ♡</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs font-bold text-[#35485C]">
+                    <span class="px-1.5 py-0.5 bg-white/80 rounded border border-[#8DA5BE]">_</span>
+                    <span class="px-1.5 py-0.5 bg-white/80 rounded border border-[#8DA5BE]">□</span>
+                    <span class="px-1.5 py-0.5 bg-[#F4C2C2] rounded border border-[#8DA5BE]">♡</span>
+                </div>
+            </div>
+
+            <!-- Interactive Folder Tabs -->
+            <div style="background-color: var(--win-sub-bg); border-color: var(--win-border);" class="px-4 pt-2.5 border-b-2 flex flex-wrap gap-1.5">
+                <button onclick="switchAboutTab('profile', this)" class="about-tab px-4 py-1.5 rounded-t-xl border-2 border-b-0 font-fredoka font-semibold text-xs sm:text-sm -mb-[2px]" style="background-color: var(--win-bg); border-color: var(--win-border);">
+                    🧸 Profile.txt
+                </button>
+                <button onclick="switchAboutTab('bio', this)" style="color: var(--text-secondary);" class="about-tab px-4 py-1.5 rounded-t-xl border-2 border-b-0 border-transparent hover:opacity-80 font-fredoka font-medium text-xs sm:text-sm">
+                    📖 Academic_Bio.md
+                </button>
+                <button onclick="switchAboutTab('interests', this)" style="color: var(--text-secondary);" class="about-tab px-4 py-1.5 rounded-t-xl border-2 border-b-0 border-transparent hover:opacity-80 font-fredoka font-medium text-xs sm:text-sm">
+                    🎀 Cozy_Corner.ini
+                </button>
+            </div>
+
+            <!-- Window Body -->
+            <div class="p-6 sm:p-8">
+                <!-- TAB 1: Profile.txt -->
+                <div id="panel-profile" class="about-panel flex flex-col md:flex-row items-center gap-7">
+                    <!-- Cute Framed Avatar + Live Status -->
+                    <!-- Cute Framed Avatar + Live Status -->
+                        <div class="flex flex-col items-center shrink-0">
+                                 <div style="border-color: var(--win-border); background-color: var(--accent-soft); box-shadow: 4px 4px 0px var(--win-shadow);" class="w-36 h-36 sm:w-40 sm:h-40 rounded-2xl border-2 p-2 animate-float">
+                                    <!-- Put your photo filename inside src="" below -->
+                                          <img src="profile.jpg" alt="My Profile Photo" onerror="this.src='https://placehold.co/300x300/DAE6F2/35485C?text=My+Photo'" class="w-full h-full object-cover rounded-xl">
+                                 </div>
+
+                        <!-- Cute Status Pill -->
+                        <div class="os-subcard mt-3 px-3 py-1 rounded-full text-[11px] font-fredoka font-medium flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400/80 animate-ping"></span>
+                            <span>Coding & sipping iced latte ☁️</span>
+                        </div>
+                    </div>
+
+                    <!-- Intro Text & Quick Actions -->
+                    <div class="text-center md:text-left flex-1">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-fredoka font-medium mb-2.5" style="background-color: var(--pill-bg); border: 1.5px solid var(--win-border);">
+                            <span>୨୧</span>
+                            <span>B.Sc. Computer Science (Data Engineering) • UTM</span>
+                            <span>୨୧</span>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-4xl font-fredoka font-bold tracking-tight mb-2.5">
+                            Hi! I'm <span style="color: var(--accent-blue);">Nurul Aisyah Fatini</span> ૮ ˶ᵔ ᵕ ᵔ˶ ა
+                        </h1>
+
+                        <p style="color: var(--text-secondary);" class="text-xs sm:text-sm leading-relaxed mb-5">
+                            A 1st-year Computer Science student at <strong>Universiti Teknologi Malaysia (UTM)</strong> who loves transforming complex datasets into meaningful insights and building cozy, intuitive web applications. Welcome to my little digital scrapbook!
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                            <button onclick="showToast('Downloading Aisyah_Fatini_CV.pdf 💾')" class="os-btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-fredoka font-semibold flex items-center gap-2 cursor-pointer">
+                                <i class="ph-bold ph-download-simple"></i>
+                                <span>Download_CV.pdf</span>
+                            </button>
+                            <a href="#win-projects" class="os-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-fredoka font-semibold flex items-center gap-2">
+                                <i style="color: var(--accent-blue);" class="ph-duotone ph-folder-open text-base"></i>
+                                <span>Open Projects</span>
+                            </a>
+                            <button onclick="copyEmail()" class="os-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-fredoka font-semibold flex items-center gap-2 cursor-pointer">
+                                <i style="color: var(--accent-blue);" class="ph-duotone ph-envelope-simple text-base"></i>
+                                <span>Copy Email</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Academic_Bio.md (Hazirah & Dr. Shahizan structured profile info) -->
+                <div id="panel-bio" class="about-panel hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="os-subcard p-4 rounded-2xl space-y-2">
+                            <h3 class="font-fredoka font-semibold text-base flex items-center gap-2">
+                                <i style="color: var(--accent-blue);" class="ph-duotone ph-identification-card text-lg"></i>
+                                <span>Personal Details</span>
+                            </h3>
+                            <p><strong class="opacity-80">Full Name:</strong> Nurul Aisyah Fatini binti Abdul Samad</p>
+                            <p><strong class="opacity-80">Institution:</strong> Universiti Teknologi Malaysia (UTM)</p>
+                            <p><strong class="opacity-80">Faculty:</strong> Faculty of Computing (FC)</p>
+                            <p><strong class="opacity-80">Location:</strong> Skudai, Johor / Melaka, Malaysia</p>
+                        </div>
+                        <div class="os-subcard p-4 rounded-2xl space-y-2">
+                            <h3 class="font-fredoka font-semibold text-base flex items-center gap-2">
+                                <i style="color: var(--accent-blue);" class="ph-duotone ph-target text-lg"></i>
+                                <span>Research & Career Focus</span>
+                            </h3>
+                            <p style="color: var(--text-secondary);" class="leading-relaxed">
+                                Seeking a <strong>Data Engineering, Data Analytics, or Frontend Web Development Internship</strong>. Experienced in ETL pipelines, relational databases, BI dashboards, and responsive web interfaces.
+                            </p>
+                            <div class="pt-1 flex flex-wrap gap-1.5">
+                                <span style="background-color: var(--pill-bg);" class="px-2.5 py-0.5 rounded-lg text-xs font-bold">CGPA: 3.92</span>
+                                <span style="background-color: var(--pill-bg);" class="px-2.5 py-0.5 rounded-lg text-xs font-bold">5x Dean's List</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Cozy_Corner.ini (Rania Adlyn personal cute touch) -->
+                <div id="panel-interests" class="about-panel hidden">
+                    <p style="color: var(--text-secondary);" class="text-xs sm:text-sm mb-3.5 font-medium">
+                        Beyond assignments and terminal windows, here are a few things that spark joy:
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs font-fredoka">
+                        <div class="os-subcard p-3.5 rounded-2xl">
+                            <div class="text-2xl mb-1">MATCHA 🍵</div>
+                            <p class="font-semibold">Iced Matcha Lattes</p>
+                        </div>
+                        <div class="os-subcard p-3.5 rounded-2xl">
+                            <div class="text-2xl mb-1">FIGMA 🎨</div>
+                            <p class="font-semibold">Pastel UI Doodling</p>
+                        </div>
+                        <div class="os-subcard p-3.5 rounded-2xl">
+                            <div class="text-2xl mb-1">NOTION 📓</div>
+                            <p class="font-semibold">Digital Scrapbooks</p>
+                        </div>
+                        <div class="os-subcard p-3.5 rounded-2xl">
+                            <div class="text-2xl mb-1">KITTIES 🐱</div>
+                            <p class="font-semibold">Campus Cat Spotting</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             MIDDLE GRID: Education_&_Awards.sys + Skills_&_Tools.app
+             ================================================================= -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-7 mb-8">
+            
+            <!-- WINDOW 2: Education_&_Awards.sys (7 Columns) -->
+            <section id="win-edu" class="os-window md:col-span-7 flex flex-col justify-between">
+                <div>
+                    <div class="os-titlebar px-4 py-2.5 flex items-center justify-between">
+                        <span class="font-fredoka font-semibold text-xs sm:text-sm flex items-center gap-2">
+                            <i class="ph-duotone ph-graduation-cap text-base"></i>
+                            <span>Education_&_Awards</span>
+                        </span>
+                        <span class="text-xs font-fredoka font-bold opacity-80">UTM • UiTM</span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <!-- Education Item 1 -->
+                        <div class="os-subcard p-4 rounded-2xl">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h3 class="font-fredoka font-semibold text-sm sm:text-base">🎓 Universiti Teknologi Malaysia (UTM)</h3>
+                                <span style="background-color: var(--pill-bg); border-color: var(--win-border);" class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold">October 2026 – Present</span>
+                            </div>
+                            <p style="color: var(--accent-blue);" class="text-xs font-bold">Bachelor of Computer Science (Data Engineering)</p>
+                            <p style="color: var(--text-secondary);" class="text-xs mt-1.5 leading-relaxed">
+                                • Current CGPA: <strong>4.00</strong> (Dean's List Awardee)<br>
+                                • Key Coursework: Database Systems (A+), Big Data Analytics (A), Web Programming (A+), Data Structures (A)<br>
+                                • PERSAKA Active Member
+                            </p>
+                        </div>
+
+                        <!-- Education Item 2 -->
+                        <div class="os-subcard p-4 rounded-2xl">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h3 class="font-fredoka font-semibold text-sm sm:text-base">🏫 UiTM Dengkil </h3>
+                                <span style="background-color: var(--pill-bg); border-color: var(--win-border);" class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold">2025 – 2026</span>
+                            </div>
+                            <p style="color: var(--accent-blue);" class="text-xs font-bold"> Foundation in Science</p>
+                            <p style="color: var(--text-secondary);" class="text-xs mt-1.5">
+                                • Graduated with <strong>4.00 CGPA</strong> • Active Member of Lead Up Crew Club
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Achievement Strip -->
+                <div style="border-color: var(--win-border); background-color: var(--win-sub-bg);" class="px-5 py-3 border-t-2 text-xs font-fredoka flex flex-wrap items-center justify-between gap-2">
+                    <span>🏆 <strong>1st Runner-Up</strong> — Johor Student Data Challenge</span>
+                    <span>⭐ <strong>Top 5</strong> — UTM Datathon</span>
+                </div>
+            </section>
+
+            <!-- WINDOW 3: Skills_&_Tools.app (5 Columns) -->
+            <section class="os-window md:col-span-5 flex flex-col justify-between">
+                <div>
+                    <div class="os-titlebar px-4 py-2.5 flex items-center justify-between">
+                        <span class="font-fredoka font-semibold text-xs sm:text-sm flex items-center gap-2">
+                            <i class="ph-duotone ph-magic-wand text-base"></i>
+                            <span>Skills_&_Tools.app</span>
+                        </span>
+                        <span class="text-xs font-fredoka font-bold opacity-80">v3.0</span>
+                    </div>
+
+                    <div class="p-5 space-y-4 text-xs">
+                        <!-- Skill Progress Bars -->
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span>🐍 Python, Pandas & Scikit-Learn</span>
+                                <span>92%</span>
+                            </div>
+                            <div style="border-color: var(--win-border); background-color: var(--win-sub-bg);" class="w-full h-3 rounded-full border-2 overflow-hidden">
+                                <div style="background-color: var(--accent-blue);" class="h-full w-[92%] rounded-r-full"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span>🗄️ MySQL, PostgreSQL & Data Modeling</span>
+                                <span>90%</span>
+                            </div>
+                            <div style="border-color: var(--win-border); background-color: var(--win-sub-bg);" class="w-full h-3 rounded-full border-2 overflow-hidden">
+                                <div style="background-color: var(--accent-blue);" class="h-full w-[90%] rounded-r-full"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span>🌐 HTML5, Tailwind CSS & JavaScript</span>
+                                <span>94%</span>
+                            </div>
+                            <div style="border-color: var(--win-border); background-color: var(--win-sub-bg);" class="w-full h-3 rounded-full border-2 overflow-hidden">
+                                <div style="background-color: var(--accent-blue);" class="h-full w-[94%] rounded-r-full"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span>📊 Power BI, Tableau & Figma UI</span>
+                                <span>88%</span>
+                            </div>
+                            <div style="border-color: var(--win-border); background-color: var(--win-sub-bg);" class="w-full h-3 rounded-full border-2 overflow-hidden">
+                                <div style="background-color: var(--accent-blue);" class="h-full w-[88%] rounded-r-full"></div>
+                            </div>
+                        </div>
+
+                        <!-- Cute Sticker Badges -->
+                        <div class="pt-1">
+                            <p style="color: var(--text-secondary);" class="font-bold mb-2">Toolbox Badges:</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span style="background-color: var(--pill-bg); border-color: var(--win-border);" class="px-2.5 py-1 rounded-lg border font-bold">Git & GitHub</span>
+                                <span style="background-color: var(--pill-bg); border-color: var(--win-border);" class="px-2.5 py-1 rounded-lg border font-bold">Apache Spark</span>
+                                <span style="background-color: var(--pill-bg); border-color: var(--win-border);" class="px-2.5 py-1 rounded-lg border font-bold">R Studio</span>
+                                <span style="background-color: var(--pill-bg); border-color: var(--win-border);" class="px-2.5 py-1 rounded-lg border font-bold">PHP / Laravel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini Lo-Fi Study Music Widget -->
+                <div class="px-5 pb-5">
+                    <div class="os-subcard p-3 rounded-2xl flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div style="background-color: var(--accent-soft); border-color: var(--win-border); color: var(--accent-blue);" class="w-8 h-8 rounded-xl border flex items-center justify-center">
+                                <i class="ph-fill ph-music-notes text-base"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-fredoka font-semibold">Midnight Coding Lo-Fi</p>
+                                <p style="color: var(--text-secondary);" class="text-[11px]">Starlight Rain in Skudai 🌧️</p>
+                            </div>
+                        </div>
+                        <button onclick="showToast('Playing cozy lo-fi study beats 🎧')" class="os-btn-primary w-8 h-8 rounded-full flex items-center justify-center cursor-pointer" title="Play Lo-Fi">
+                            <i class="ph-fill ph-play text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             WINDOW 4: Projects_Showcase.dir (Filterable Folder + Modal Preview)
+             ================================================================= -->
+        <section id="win-projects" class="os-window mb-8">
+            <div class="os-titlebar px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#F4C2C2] border border-[#8DA5BE]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#F7EFC6] border border-[#8DA5BE]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#CBE6D4] border border-[#8DA5BE]"></span>
+                    <span class="ml-1.5 font-fredoka font-semibold text-xs sm:text-sm">📁 Projects_Showcase.dir</span>
+                </div>
+
+                <!-- Category Filter Tabs inside Titlebar -->
+                <div style="border-color: var(--win-border);" class="flex items-center gap-1 bg-white/60 p-1 rounded-xl border">
+                    <button onclick="filterProjects('all', this)" class="proj-filter px-2.5 py-0.5 rounded-lg text-xs font-fredoka font-semibold bg-white text-[#35485C] shadow-2xs">All (4)</button>
+                    <button onclick="filterProjects('data', this)" class="proj-filter px-2.5 py-0.5 rounded-lg text-xs font-fredoka font-semibold text-[#35485C]/75 hover:text-[#35485C]">Data / AI</button>
+                    <button onclick="filterProjects('web', this)" class="proj-filter px-2.5 py-0.5 rounded-lg text-xs font-fredoka font-semibold text-[#35485C]/75 hover:text-[#35485C]">Web & UI</button>
+                </div>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+                
+                <!-- Project 1 -->
+                <div data-category="data" class="project-card os-subcard p-5 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span style="background-color: var(--pill-bg); border-color: var(--win-border);" class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold">📊 Data Analytics</span>
+                            <span class="text-xs font-bold opacity-70">2025</span>
+                        </div>
+                        <h3 class="font-fredoka font-semibold text-base sm:text-lg mb-1.5">UTM Campus Eco-Tracker Dashboard</h3>
+                        <p style="color: var(--text-secondary);" class="text-xs leading-relaxed mb-4">
+                            Interactive Power BI & Python ETL dashboard analyzing recycling habits and electricity usage across UTM residential colleges.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-current/10">
+                        <span class="text-[11px] font-bold" style="color: var(--accent-blue);">Python • Pandas • Power BI</span>
+                        <button onclick="openProjectModal('EcoTracker.pbix', 'Data Analytics', '2025', 'UTM Campus Eco-Tracker Dashboard', 'Built an end-to-end data cleaning pipeline in Python and designed an interactive Power BI dashboard tracking sustainability KPIs across 10 residential colleges at UTM.', ['Python', 'Pandas', 'Power BI', 'DAX', 'Data Cleaning'])" class="os-btn px-3 py-1 rounded-lg text-xs font-fredoka font-semibold cursor-pointer">
+                            Inspect.exe →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div data-category="web" class="project-card os-subcard p-5 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span style="background-color: var(--pill-bg); border-color: var(--win-border);" class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold">☁️ Web & UI</span>
+                            <span class="text-xs font-bold opacity-70">2025</span>
+                        </div>
+                        <h3 class="font-fredoka font-semibold text-base sm:text-lg mb-1.5">CloudNotes Pastel Study Planner</h3>
+                        <p style="color: var(--text-secondary);" class="text-xs leading-relaxed mb-4">
+                            A cozy Pomodoro study timer, assignment checklist, and exam countdown web app designed for university students.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-current/10">
+                        <span class="text-[11px] font-bold" style="color: var(--accent-blue);">HTML5 • Tailwind • JavaScript</span>
+                        <button onclick="openProjectModal('CloudNotes.app', 'Web & UI Design', '2025', 'CloudNotes Pastel Study Planner', 'Designed in Figma and developed with vanilla JavaScript and Tailwind CSS. Features customizable study intervals, local task persistence, and ambient soundscapes.', ['HTML5', 'Tailwind CSS', 'JavaScript', 'Figma', 'LocalStorage'])" class="os-btn px-3 py-1 rounded-lg text-xs font-fredoka font-semibold cursor-pointer">
+                            Inspect.exe →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div data-category="data" class="project-card os-subcard p-5 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span style="background-color: var(--pill-bg); border-color: var(--win-border);" class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold">🌧️ Machine Learning</span>
+                            <span class="text-xs font-bold opacity-70">2024</span>
+                        </div>
+                        <h3 class="font-fredoka font-semibold text-base sm:text-lg mb-1.5">Johor River Flood Risk Predictor</h3>
+                        <p style="color: var(--text-secondary);" class="text-xs leading-relaxed mb-4">
+                            Machine learning classification pipeline using Random Forest on meteorological rainfall data to forecast early flood alerts.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-current/10">
+                        <span class="text-[11px] font-bold" style="color: var(--accent-blue);">Python • Scikit-Learn • Jupyter</span>
+                        <button onclick="openProjectModal('FloodPredictor.ipynb', 'Machine Learning', '2024', 'Johor River Flood Risk Predictor', 'Trained and evaluated Random Forest and XGBoost models on 5 years of Johor rainfall and river telemetry datasets, achieving 89% F1-score for early warning classification.', ['Python', 'Scikit-Learn', 'Matplotlib', 'Feature Engineering'])" class="os-btn px-3 py-1 rounded-lg text-xs font-fredoka font-semibold cursor-pointer">
+                            Inspect.exe →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div data-category="web" class="project-card os-subcard p-5 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span style="background-color: var(--pill-bg); border-color: var(--win-border);" class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold">🗄️ Full-Stack DB</span>
+                            <span class="text-xs font-bold opacity-70">2024</span>
+                        </div>
+                        <h3 class="font-fredoka font-semibold text-base sm:text-lg mb-1.5">Klinik Kesihatan UTM Queue Portal</h3>
+                        <p style="color: var(--text-secondary);" class="text-xs leading-relaxed mb-4">
+                            Normalized 3NF relational database and student appointment booking portal built for Database Systems coursework.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-current/10">
+                        <span class="text-[11px] font-bold" style="color: var(--accent-blue);">MySQL • PHP • Bootstrap</span>
+                        <button onclick="openProjectModal('KlinikQueue.sql', 'Database & Web', '2024', 'Klinik Kesihatan UTM Queue Portal', 'Engineered a normalized MySQL schema with stored procedures and a responsive web interface allowing students to book clinic slots and track live queue numbers.', ['MySQL', 'PHP', 'ERD Modeling', 'SQL Triggers'])" class="os-btn px-3 py-1 rounded-lg text-xs font-fredoka font-semibold cursor-pointer">
+                            Inspect.exe →
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             WINDOW 5: Say_Hello.msg (Contact & Desktop Social Shortcuts)
+             ================================================================= -->
+        <footer id="win-contact" class="os-window">
+            <div class="os-titlebar px-4 py-2.5 flex items-center justify-between">
+                <span class="font-fredoka font-semibold text-xs sm:text-sm">💌 Say_Hello.msg — Let's Connect!</span>
+                <span class="text-xs font-fredoka font-bold">Status: Online ♡</span>
+            </div>
+
+            <div class="p-6 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <h2 class="text-xl sm:text-2xl font-fredoka font-bold mb-1.5">Want to collaborate or chat? ☁️</h2>
+                    <p style="color: var(--text-secondary);" class="text-xs sm:text-sm max-w-md">
+                        I'm open to Data Engineering / Web Development internships, research collaborations, or cozy tech projects!
+                    </p>
+                </div>
+
+            
+                    <!-- Desktop Shortcut Icons -->
+        <div class="grid grid-cols-3 gap-3 text-center text-xs font-fredoka shrink-0">
+              <button onclick="copyEmail()" class="os-btn px-4 py-3 rounded-2xl flex flex-col items-center gap-1 cursor-pointer">
+        <span class="text-xl">💌</span>
+        <span class="font-semibold">Copy Email</span>
+    </button>
+    <!-- Put your GitHub link inside href="" below -->
+    <a href="https://github.com/nurulaisyahfatini" target="_blank" rel="noopener noreferrer" class="os-btn px-4 py-3 rounded-2xl flex flex-col items-center gap-1 cursor-pointer">
+        <span class="text-xl">🐙</span>
+        <span class="font-semibold">GitHub</span>
+    </a>
+    <!-- Put your LinkedIn link inside href="" below -->
+    <a href="https://www.linkedin.com/in/aisyahfatini" target="_blank" rel="noopener noreferrer" class="os-btn px-4 py-3 rounded-2xl flex flex-col items-center gap-1 cursor-pointer">
+        <span class="text-xl">💼</span>
+        <span class="font-semibold">LinkedIn</span>
+    </a>
+</div>
+                    
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- =====================================================================
+         BOTTOM OS TASKBAR (FIXED MINI DOCK)
+         ===================================================================== -->
+    <div class="fixed bottom-3 inset-x-0 z-40 px-4 pointer-events-none">
+        <div style="background-color: var(--win-bg); border-color: var(--win-border); box-shadow: 0 6px 20px rgba(126, 163, 196, 0.16);" class="max-w-md mx-auto border-2 rounded-2xl px-3.5 py-2 flex items-center justify-between pointer-events-auto">
+            <a href="#win-about" class="px-2.5 py-1 rounded-xl text-xs font-fredoka font-semibold hover:bg-[#7EA3C4]/15 transition flex items-center gap-1">
+                <span>🧸</span><span class="hidden xs:inline">About</span>
+            </a>
+            <a href="#win-edu" class="px-2.5 py-1 rounded-xl text-xs font-fredoka font-semibold hover:bg-[#7EA3C4]/15 transition flex items-center gap-1">
+                <span>🎓</span><span class="hidden xs:inline">Edu</span>
+            </a>
+            <a href="#win-projects" class="px-2.5 py-1 rounded-xl text-xs font-fredoka font-semibold hover:bg-[#7EA3C4]/15 transition flex items-center gap-1">
+                <span>📁</span><span class="hidden xs:inline">Projects</span>
+            </a>
+            <a href="#win-contact" class="px-2.5 py-1 rounded-xl text-xs font-fredoka font-semibold hover:bg-[#7EA3C4]/15 transition flex items-center gap-1">
+                <span>💌</span><span class="hidden xs:inline">Contact</span>
+            </a>
+            <button onclick="toggleNightMode()" class="px-2.5 py-1 rounded-xl text-xs font-fredoka font-bold" style="background-color: var(--pill-bg);" title="Switch Day / Night Blue">
+                <span id="dock-theme-emoji">🌙</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: THEME TOGGLE (DAY BABY BLUE / NIGHT DARK BLUE), TABS & MODAL
+         ===================================================================== -->
+    <script>
+        // 1. Day Muted Baby Blue <-> Dark Blue Night Mode Toggle with LocalStorage persistence
+        function applyTheme(theme) {
+            const root = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            const dockEmoji = document.getElementById('dock-theme-emoji');
+
+            if (theme === 'night') {
+                root.setAttribute('data-theme', 'night');
+                icon.className = 'ph-fill ph-sun text-amber-400 text-sm';
+                label.textContent = 'Day Blue';
+                dockEmoji.textContent = '☀️';
+            } else {
+                root.removeAttribute('data-theme');
+                icon.className = 'ph-fill ph-moon-stars text-[#6E8299] text-sm';
+                label.textContent = 'Night Blue';
+                dockEmoji.textContent = '🌙';
+            }
+            localStorage.setItem('AisyahFatini_os_theme', theme);
+        }
+
+        function toggleNightMode() {
+            const isNight = document.documentElement.getAttribute('data-theme') === 'night';
+            const nextTheme = isNight ? 'day' : 'night';
+            applyTheme(nextTheme);
+            showToast(nextTheme === 'night' ? 'Switched to Starry Dark Blue Night Mode 🌙' : 'Switched to Soft Muted Baby Blue Day Mode ☁️');
+        }
+
+        // Load saved theme on startup
+        (function initTheme() {
+            const saved = localStorage.getItem('AisyahFatini_os_theme');
+            if (saved === 'night') {
+                applyTheme('night');
+            }
+        })();
+
+        // 2. Live OS Clock
+        function updateClock() {
+            const clockEl = document.getElementById('os-clock');
+            if (!clockEl) return;
+            const now = new Date();
+            clockEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        updateClock();
+        setInterval(updateClock, 15000);
+
+        // 3. Switch Folder Tabs inside About_Me.exe
+        function switchAboutTab(tabName, clickedBtn) {
+            document.querySelectorAll('.about-tab').forEach(btn => {
+                btn.style.backgroundColor = 'transparent';
+                btn.style.borderColor = 'transparent';
+                btn.style.color = 'var(--text-secondary)';
+                btn.classList.remove('-mb-[2px]', 'font-semibold');
+            });
+
+            clickedBtn.style.backgroundColor = 'var(--win-bg)';
+            clickedBtn.style.borderColor = 'var(--win-border)';
+            clickedBtn.style.color = 'var(--text-primary)';
+            clickedBtn.classList.add('-mb-[2px]', 'font-semibold');
+
+            document.querySelectorAll('.about-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const activePanel = document.getElementById('panel-' + tabName);
+            if (activePanel) activePanel.classList.remove('hidden');
+        }
+
+        // 4. Filter Projects inside Projects_Showcase.dir
+        function filterProjects(category, clickedBtn) {
+            document.querySelectorAll('.proj-filter').forEach(btn => {
+                btn.classList.remove('bg-white', 'shadow-2xs');
+                btn.classList.add('opacity-75');
+            });
+            clickedBtn.classList.add('bg-white', 'shadow-2xs');
+            clickedBtn.classList.remove('opacity-75');
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. Project Details Modal
+        function openProjectModal(filename, category, year, title, desc, tags) {
+            document.getElementById('modal-filename').textContent = filename;
+            document.getElementById('modal-category').textContent = category;
+            document.getElementById('modal-year').textContent = year;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = '';
+            tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.style.backgroundColor = 'var(--pill-bg)';
+                span.style.borderColor = 'var(--win-border)';
+                span.className = 'px-2.5 py-0.5 rounded-lg border text-xs font-bold';
+                span.textContent = tag;
+                tagsContainer.appendChild(span);
+            });
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 6. Custom Toast Notification & Clipboard Copy (No alert())
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        function copyEmail() {
+            const email = 'nurulaisyahfatini@graduate.utm.my';
+            const input = document.createElement('input');
+            input.value = email;
+            document.body.appendChild(input);
+            input.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied email: ' + email + ' 💌');
+            } catch (e) {
+                showToast('Email: ' + email);
+            }
+            document.body.removeChild(input);
+        }
+    </script>
+
+
+   
