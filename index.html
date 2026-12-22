@@ -1025,6 +1025,22 @@
                     masterGain = lofiCtx.createGain();
                     masterGain.gain.value = 0.85;
                     masterGain.connect(lofiCtx.destination);
+
+                    } else {
+                lofiPlaying = false;
+                clearInterval(lofiTimer);
+                if (rainNode) {
+                    try { rainNode.stop(); } catch (e) {}
+                    rainNode = null;
+                }
+                if (lofiCtx && lofiCtx.state === 'running') {
+                    lofiCtx.suspend();
+                }
+                icon.className = 'ph-fill ph-play text-xs';
+                status.textContent = 'Starlight Rain in Skudai 🌧️';
+                disc.classList.remove('animate-spin');
+                showToast('Paused lo-fi beats ⏸️');
+            
                 }
                 if (lofiCtx.state === 'suspended') lofiCtx.resume();
 
