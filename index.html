@@ -521,32 +521,25 @@
                     </div>
                 </div>
 
-                <!-- Mini Lo-Fi Study Music Widget -->
+              <!-- Mini Lo-Fi Study Music Widget -->
                 <div class="px-5 pb-5">
                     <div class="os-subcard p-3 rounded-2xl flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
-                            <div style="background-color: var(--accent-soft); border-color: var(--win-border); color: var(--accent-blue);" class="w-8 h-8 rounded-xl border flex items-center justify-center">
+                            <div id="lofi-disc" style="background-color: var(--accent-soft); border-color: var(--win-border); color: var(--accent-blue);" class="w-8 h-8 rounded-xl border flex items-center justify-center">
                                 <i class="ph-fill ph-music-notes text-base"></i>
                             </div>
                             <div>
                                 <p class="text-xs font-fredoka font-semibold">Midnight Coding Lo-Fi</p>
-                                <p style="color: var(--text-secondary);" class="text-[11px]">Starlight Rain in Skudai 🌧️</p>
+                                <p id="lofi-status" style="color: var(--text-secondary);" class="text-[11px]">Starlight Rain in Skudai 🌧️</p>
                             </div>
                         </div>
-                        <button onclick="showToast('Playing cozy lo-fi study beats 🎧')" class="os-btn-primary w-8 h-8 rounded-full flex items-center justify-center cursor-pointer" title="Play Lo-Fi">
-                            <i class="ph-fill ph-play text-xs"></i>
+                        <button id="lofi-btn" onclick="toggleLofi()" class="os-btn-primary w-8 h-8 rounded-full flex items-center justify-center cursor-pointer" title="Play / Pause Lo-Fi">
+                            <i id="lofi-icon" class="ph-fill ph-play text-xs"></i>
                         </button>
                     </div>
                 </div>
-            </section>
-        </div>
 
-        <!-- =================================================================
-             WINDOW 4: Projects_Showcase.dir (Filterable Folder + Modal Preview)
-             ================================================================= -->
-      <!-- =================================================================
-             WINDOW 4: Projects_Showcase.dir (Reports PDF + YouTube Video)
-             ================================================================= -->
+    
        <!-- =================================================================
              WINDOW 4: Projects_Showcase.dir (6 Projects: PDF Reports, Videos & Slides)
              ================================================================= -->
@@ -596,7 +589,7 @@
                     </div>
                 </div>
 
-                <!-- 2. Case Study Video (Link) -->
+               <!-- 2. Case Study Video (Link) -->
                 <div data-category="video" class="project-card os-subcard p-5 rounded-2xl flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -611,7 +604,7 @@
                     <div class="pt-3 border-t border-current/10 space-y-2.5">
                         <span class="block text-[11px] font-bold" style="color: var(--accent-blue);">Case Study • Presentation • Video</span>
                         <div class="flex items-center gap-2">
-                            <button onclick="openProjectModal('Case_Study_Video.mp4', 'Video Presentation', '2026', 'Case Study Video', 'Explainer video presenting our case study findings, workflow architecture, and key takeaways.', ['Case Study', 'Video Pitch', 'Data Analysis'], 'https://www.youtube.com/watch?v=YOUR_CASE_STUDY_VIDEO_ID', 'Watch Video')" class="os-btn px-3 py-1.5 rounded-lg text-xs font-fredoka font-semibold cursor-pointer">
+                            <button onclick="openProjectModal('Case_Study_Video.mp4', 'Video Presentation', '2026', 'Case Study Video', 'Explainer video presenting our case study findings, workflow architecture, and key takeaways.', ['Case Study', 'Video Pitch', 'Data Analysis'], 'https://youtu.be/Ug0iE0G0aCA?is=BieR8g439UH-7wAt', 'Watch Video')" class="os-btn px-3 py-1.5 rounded-lg text-xs font-fredoka font-semibold cursor-pointer">
                                 Details
                             </button>
                             <a href="https://youtu.be/Ug0iE0G0aCA?is=BieR8g439UH-7wAt" target="_blank" rel="noopener noreferrer" class="os-btn-primary px-3 py-1.5 rounded-lg text-xs font-fredoka font-semibold flex items-center gap-1 cursor-pointer">
@@ -954,6 +947,108 @@
                 showToast('Email: ' + email);
             }
             document.body.removeChild(input);
+        }
+
+        // 7. Built-in Web Audio API Lo-Fi Study Player (Chords + Gentle Rain)
+        let lofiCtx = null;
+        let lofiPlaying = false;
+        let lofiTimer = null;
+        let rainNode = null;
+        let masterGain = null;
+        let chordIndex = 0;
+
+        // Soft jazzy lo-fi chord progression (Hz)
+        const lofiChords = [
+            [261.63, 329.63, 392.00, 493.88], // Cmaj7
+            [220.00, 261.63, 329.63, 392.00], // Am7
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            [196.00, 246.94, 293.66, 349.23]  // G7
+        ];
+
+        function playSoftChord() {
+            if (!lofiCtx || !lofiPlaying) return;
+            const now = lofiCtx.currentTime;
+            const chord = lofiChords[chordIndex % lofiChords.length];
+            chordIndex++;
+
+            chord.forEach((freq) => {
+                const osc = lofiCtx.createOscillator();
+                const gain = lofiCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.055, now + 0.6);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 4.0);
+            });
+        }
+
+        function startRainSound() {
+            const bufferSize = lofiCtx.sampleRate * 2;
+            const buffer = lofiCtx.createBuffer(1, bufferSize, lofiCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+            const noise = lofiCtx.createBufferSource();
+            noise.buffer = buffer;
+            noise.loop = true;
+
+            const filter = lofiCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 650;
+
+            const rainGain = lofiCtx.createGain();
+            rainGain.gain.value = 0.025;
+
+            noise.connect(filter);
+            filter.connect(rainGain);
+            rainGain.connect(masterGain);
+            noise.start();
+            rainNode = noise;
+        }
+
+        function toggleLofi() {
+            const icon = document.getElementById('lofi-icon');
+            const status = document.getElementById('lofi-status');
+            const disc = document.getElementById('lofi-disc');
+
+            if (!lofiPlaying) {
+                if (!lofiCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    lofiCtx = new AudioContext();
+                    masterGain = lofiCtx.createGain();
+                    masterGain.gain.value = 0.85;
+                    masterGain.connect(lofiCtx.destination);
+                }
+                if (lofiCtx.state === 'suspended') lofiCtx.resume();
+
+                lofiPlaying = true;
+                startRainSound();
+                playSoftChord();
+                lofiTimer = setInterval(playSoftChord, 3800);
+
+                icon.className = 'ph-fill ph-pause text-xs';
+                status.textContent = 'Now Playing • Rain & Chords 🌧️';
+                disc.classList.add('animate-spin');
+                showToast('Playing cozy lo-fi study beats 🎧');
+            } else {
+                lofiPlaying = false;
+                clearInterval(lofiTimer);
+                if (rainNode) {
+                    try { rainNode.stop(); } catch (e) {}
+                    rainNode = null;
+                }
+                icon.className = 'ph-fill ph-play text-xs';
+                status.textContent = 'Starlight Rain in Skudai 🌧️';
+                disc.classList.remove('animate-spin');
+                showToast('Paused lo-fi beats ⏸️');
+            }
         }
     </script>
 
